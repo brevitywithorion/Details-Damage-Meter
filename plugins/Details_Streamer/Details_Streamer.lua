@@ -918,7 +918,8 @@ function StreamOverlay:GetSpellInformation(spellId)
 
 	local backgroundcolor
 
-	local spellInfo = LIB_OPEN_RAID_COOLDOWNS_INFO[spellId]
+	--LibOpenRaid does not load on every client (e.g. WoW Forever), so its cooldown table may not exist
+	local spellInfo = LIB_OPEN_RAID_COOLDOWNS_INFO and LIB_OPEN_RAID_COOLDOWNS_INFO[spellId]
 	if (spellInfo) then
 		backgroundcolor = spellTypeColor[spellInfo.type]
 	end
